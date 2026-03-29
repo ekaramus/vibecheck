@@ -53,3 +53,47 @@ src/
     auth/
   shared/
 tests/
+
+```
+
+## Current Status
+
+Project initialized with Next.js and TypeScript.
+
+## Why This Project
+
+This project is designed to demonstrate not only implementation skills, but also product thinking:
+- defining what makes a productive day
+- handling partial and imperfect user behavior
+- turning data into insights
+- making conscious trade-offs between speed, clarity, and scalability
+
+## Development Notes
+
+This README will be updated as the project evolves to document:
+- completed issues
+- architecture decisions
+- trade-offs
+- setup changes
+- feature milestones
+
+## Getting Started
+
+### Install dependencies:
+
+npm install
+
+### Run the development server:
+
+npm run dev
+
+## Change log
+
+1. Project initialized with Next.js and TypeScript.
+
+Initial setup decisions:
+- using `src/` directory
+- keeping default import alias `@/*`
+- including `AGENTS.md`
+- deferring React Compiler for now
+
