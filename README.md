@@ -68,14 +68,6 @@ This project is designed to demonstrate not only implementation skills, but also
 - turning data into insights
 - making conscious trade-offs between speed, clarity, and scalability
 
-## Development Notes
-
-This README will be updated as the project evolves to document:
-- completed issues
-- architecture decisions
-- trade-offs
-- setup changes
-- feature milestones
 
 ## Getting Started
 
@@ -87,9 +79,66 @@ npm install
 
 npm run dev
 
-## Change log
+## Roadmap / Planned Issues
 
-1. Project initialized with Next.js and TypeScript.
+- [x] Issue 1: Setup project
+- [x] Issue 2: Project structure
+- [ ] Issue 3: Domain models
+- [ ] Issue 4: Setup backend
+- [ ] Issue 5: Authentication
+- [ ] Issue 6: Data layer
+- [ ] Issue 7: React Query
+- [ ] Issue 8: Morning form
+- [ ] Issue 9: Evening form
+- [ ] Issue 10: Daily flow
+- [ ] Issue 11: Dashboard
+- [ ] Issue 12: UX states
+- [ ] Issue 13: Error handling
+- [ ] Issue 14: Cleanup
+- [ ] Issue 15: History view
+- [ ] Issue 16: Entry card
+- [ ] Issue 17: Status badges
+- [ ] Issue 18: Filtering
+- [ ] Issue 19: Edit entries
+- [ ] Issue 20: Business logic
+- [ ] Issue 21: Empty states
+- [ ] Issue 22: TypeScript cleanup
+- [ ] Issue 23: UI polish
+- [ ] Issue 24: Accessibility
+- [ ] Issue 25: Review
+- [ ] Issue 26: Analytics page
+- [ ] Issue 27: Metrics
+- [ ] Issue 28: Analytics logic
+- [ ] Issue 29: Chart
+- [ ] Issue 30: Heatmap
+- [ ] Issue 31: Insights
+- [ ] Issue 32: Optimistic UI
+- [ ] Issue 33: Performance
+- [ ] Issue 34: Lazy load
+- [ ] Issue 35: Mobile
+- [ ] Issue 36: Review
+- [ ] Issue 37: Deploy
+- [ ] Issue 38: Bug fixes
+- [ ] Issue 39: Error boundary
+- [ ] Issue 40: Edge cases
+- [ ] Issue 41: Final UI
+- [ ] Issue 42: Accessibility improvements
+- [ ] Issue 43: README
+- [ ] Issue 44: README advanced
+- [ ] Issue 45: Screenshots
+- [ ] Issue 46: Git cleanup
+- [ ] Issue 47: Tests
+- [ ] Issue 48: Final review
+- [ ] Issue 49: Narrative
+- [ ] Issue 50: Publish
+
+## Current Status
+
+Project initialized with Next.js and TypeScript.
+
+Completed so far:
+- initial project setup
+- base feature-based folder structure
 
 Initial setup decisions:
 - using `src/` directory
@@ -97,3 +146,25 @@ Initial setup decisions:
 - including `AGENTS.md`
 - deferring React Compiler for now
 
+Current structure includes:
+- `src/app`
+- `src/features/entries`
+- `src/features/analytics`
+- `src/features/auth`
+- `src/shared`
+- `tests/e2e`
+- `tests/integration`
+
+## Development Notes
+
+This README will be updated as the project evolves to document:
+- completed issues
+- architecture decisions
+- trade-offs
+- setup changes
+- feature milestones
+
+Latest progress:
+- Issue 1 completed: project initialized
+- Issue 2 completed: feature-based folder structure added
+- Next up: Issue 3 — Domain models
