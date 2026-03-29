@@ -62,11 +62,14 @@ Project initialized with Next.js and TypeScript.
 
 ## Why This Project
 
-This project is designed to demonstrate not only implementation skills, but also product thinking:
+This project is designed to practice product-minded frontend development, not just implementation.
+
+It focuses on:
 - defining what makes a productive day
-- handling partial and imperfect user behavior
-- turning data into insights
-- making conscious trade-offs between speed, clarity, and scalability
+- keeping the daily model intentionally simple
+- handling imperfect and incomplete user input
+- turning reflection data into useful insights
+- making conscious trade-offs between clarity, simplicity, and scalability
 
 
 ## Getting Started
@@ -83,7 +86,7 @@ npm run dev
 
 - [x] Issue 1: Setup project
 - [x] Issue 2: Project structure
-- [ ] Issue 3: Domain models
+- [x] Issue 3: Domain models
 - [ ] Issue 4: Setup backend
 - [ ] Issue 5: Authentication
 - [ ] Issue 6: Data layer
@@ -157,6 +160,8 @@ Current structure includes:
 
 ## Development Notes
 
+### Update 1
+
 This README will be updated as the project evolves to document:
 - completed issues
 - architecture decisions
@@ -164,7 +169,43 @@ This README will be updated as the project evolves to document:
 - setup changes
 - feature milestones
 
+### Update 2
+
 Latest progress:
 - Issue 1 completed: project initialized
 - Issue 2 completed: feature-based folder structure added
 - Next up: Issue 3 — Domain models
+
+### Update 3 — Domain models
+
+Defined the initial domain model for daily entries and kept the data structure intentionally simple around one small daily goal.
+
+Added:
+- `DailyEntry`
+- `CreateDailyEntryInput`
+- `UpdateDailyEntryInput`
+- `EntryFilters`
+- `EntryStatus`
+- `ReflectionLevel`
+
+Key decisions:
+- removed percentage-based completion in favor of a simple boolean `goalCompleted`
+- decided not to store `status` directly; status will be derived from the date and the presence of required morning/evening fields
+- added a dedicated `in_progress` status for entries that have been started but not fully completed yet
+- kept the daily goal simple: done or not done
+- introduced a shared 3-point reflection scale for check-ins and reflections
+
+Planned derived statuses:
+- `empty`
+- `planned`
+- `in_progress`
+- `missed`
+- `completed`
+
+Reflection fields:
+- `morningEnergy`
+- `eveningEngagement`
+- `eveningProductivity`
+
+Next up:
+- Issue 4 — Setup backend
