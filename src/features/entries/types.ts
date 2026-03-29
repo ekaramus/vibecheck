@@ -1,10 +1,10 @@
-export type EntryStatus = "not_started" | "planned" | "in_progress" | "completed" | "missed";
+export type EntryStatus = "empty" | "planned" | "in_progress" | "completed" | "missed";
 
 export type ReflectionLevel = -1 | 0 | 1; // low/negative, neutral, high/positive depending on context
+
 export interface DailyEntry {
   id: string;
   date: string;
-  intent?: string;
   goal?: string;
   goalCompleted?: boolean;
   morningEnergy?: ReflectionLevel;
