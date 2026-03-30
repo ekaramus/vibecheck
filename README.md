@@ -158,6 +158,10 @@ Current structure includes:
 - `tests/e2e`
 - `tests/integration`
 
+Testing setup includes:
+- Vitest for unit tests
+- status derivation tests for entry business logic
+
 ## Development Notes
 
 ### Update 1
