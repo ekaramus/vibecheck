@@ -207,5 +207,32 @@ Reflection fields:
 - `eveningEngagement`
 - `eveningProductivity`
 
+### Update 4 — Status derivation and test setup
+
+Added the first unit testing setup and implemented derived status logic for daily entries.
+
+Completed in this step:
+- added Vitest for unit testing
+- added `getEntryStatus` helper to derive entry status from entry data
+- added unit tests covering status derivation scenarios and edge cases
+
+Key decisions:
+- entry status is derived from the date and available check-in/reflection fields instead of being stored directly
+- testing starts with business logic first, before UI-level tests
+- Vitest is used as the unit test runner for fast TypeScript-friendly testing
+
+Derived statuses:
+- `empty`
+- `planned`
+- `in_progress`
+- `missed`
+- `completed`
+
+Current testing scope:
+- missing entry data
+- future, current, and past dates
+- partial and complete reflection data
+- edge cases in status transitions
+
 Next up:
 - Issue 4 — Setup backend
