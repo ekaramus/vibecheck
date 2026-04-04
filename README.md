@@ -266,6 +266,7 @@ Key decisions:
 - sensitive credentials are kept out of the repository through `.env.local`
 - only public client configuration is used in the frontend
 - the connection check page was used only as a temporary verification step
+- kept `goal` optional in the schema to support users who reflect on an unwritten or mental goal rather than a text goal stored in the app
 
 Security baseline:
 - keep `.env.local` out of git
