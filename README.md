@@ -87,7 +87,7 @@ npm run dev
 - [x] Issue 1: Setup project
 - [x] Issue 2: Project structure
 - [x] Issue 3: Domain models
-- [ ] Issue 4: Setup backend
+- [x] Issue 4: Setup backend
 - [ ] Issue 5: Authentication
 - [ ] Issue 6: Data layer
 - [ ] Issue 7: React Query
@@ -142,12 +142,22 @@ Project initialized with Next.js and TypeScript.
 Completed so far:
 - initial project setup
 - base feature-based folder structure
+- initial domain models for daily entries
+- derived status helper for entries
+- Vitest setup for unit testing
+- Supabase project setup and local environment preparation
 
 Initial setup decisions:
 - using `src/` directory
 - keeping default import alias `@/*`
 - including `AGENTS.md`
 - deferring React Compiler for now
+
+Backend decisions so far:
+- using Supabase for persistence and future authentication
+- enabling Data API for app integration
+- enabling automatic RLS for safer defaults
+- keeping secrets out of the repository through `.env.local`
 
 Current structure includes:
 - `src/app`
@@ -238,5 +248,28 @@ Current testing scope:
 - partial and complete reflection data
 - edge cases in status transitions
 
+### Update 4 — Supabase project setup
+
+Started backend setup by creating the Supabase project and preparing the app for safe local configuration.
+
+Completed in this step:
+- created the Supabase project
+- enabled the Data API for client access through `supabase-js`
+- enabled automatic RLS for safer defaults on new public tables
+- installed the Supabase client library
+- prepared local environment variable setup for Supabase connection
+
+Key decisions:
+- Supabase is the backend choice for v1 to keep persistence and later authentication simple
+- frontend access will use public client configuration through environment variables
+- sensitive credentials such as service-role keys and database passwords will not be committed to the repository
+- `.env.local` is kept out of git, while `.env.example` is used as the shared template
+
+Security baseline:
+- use `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in local development
+- keep privileged credentials private and server-only
+- rely on Row Level Security as the default protection model for public-schema tables
+
 Next up:
-- Issue 4 — Setup backend
+- create the first database schema for daily entries
+- decide constraints for one entry per user per date
