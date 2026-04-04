@@ -288,6 +288,20 @@ Key decisions:
 - users can only access their own entries
 - row-level access is handled by Supabase Auth and RLS rather than frontend-only checks
 
+### Update 7 — Supabase SSR client setup
+
+Added the reusable Supabase SSR client utilities for Next.js.
+
+Completed in this step:
+- added the browser-side Supabase client
+- added the server-side Supabase client
+- configured the server client to read and write auth cookies
+
+Key decisions:
+- Supabase integration follows the SSR setup recommended for Next.js App Router
+- browser and server code use separate client utilities
+- cookie-based session handling is part of the backend/auth foundation
+
 Next up:
-- create the reusable Supabase client setup in the app
-- continue with authentication and data access
+- add middleware for session refresh
+- begin authentication setup
