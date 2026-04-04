@@ -145,7 +145,8 @@ Completed so far:
 - initial domain models for daily entries
 - derived status helper for entries
 - Vitest setup for unit testing
-- Supabase project setup and local environment preparation
+- Supabase project setup
+- local Supabase connection verified
 
 Initial setup decisions:
 - using `src/` directory
@@ -248,28 +249,30 @@ Current testing scope:
 - partial and complete reflection data
 - edge cases in status transitions
 
-### Update 4 — Supabase project setup
+### Update 4 — Supabase setup and connection check
 
-Started backend setup by creating the Supabase project and preparing the app for safe local configuration.
+Started backend setup with Supabase and verified the project connection locally.
 
 Completed in this step:
 - created the Supabase project
-- enabled the Data API for client access through `supabase-js`
-- enabled automatic RLS for safer defaults on new public tables
-- installed the Supabase client library
-- prepared local environment variable setup for Supabase connection
+- enabled the Data API
+- enabled automatic RLS for safer defaults
+- installed the Supabase client
+- configured local environment variables for Supabase
+- verified the connection with a temporary local test page
 
 Key decisions:
-- Supabase is the backend choice for v1 to keep persistence and later authentication simple
-- frontend access will use public client configuration through environment variables
-- sensitive credentials such as service-role keys and database passwords will not be committed to the repository
-- `.env.local` is kept out of git, while `.env.example` is used as the shared template
+- Supabase is the backend choice for v1 to keep persistence and future authentication simple
+- sensitive credentials are kept out of the repository through `.env.local`
+- only public client configuration is used in the frontend
+- the connection check page was used only as a temporary verification step
 
 Security baseline:
-- use `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in local development
-- keep privileged credentials private and server-only
-- rely on Row Level Security as the default protection model for public-schema tables
+- keep `.env.local` out of git
+- commit only `.env.example`
+- do not expose service-role keys or database passwords
+- rely on RLS as the default protection model for public-schema tables
 
 Next up:
 - create the first database schema for daily entries
-- decide constraints for one entry per user per date
+- define constraints for one entry per user per date
