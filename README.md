@@ -274,6 +274,20 @@ Security baseline:
 - do not expose service-role keys or database passwords
 - rely on RLS as the default protection model for public-schema tables
 
+### Update 6 — Row Level Security policies
+
+Added Row Level Security policies for `daily_entries` in Supabase.
+
+Completed in this step:
+- enabled RLS on the `daily_entries` table
+- added policies for `select`, `insert`, `update`, and `delete`
+- restricted all row access to the authenticated owner of each entry
+
+Key decisions:
+- ownership is enforced at the database level through `user_id`
+- users can only access their own entries
+- row-level access is handled by Supabase Auth and RLS rather than frontend-only checks
+
 Next up:
-- create the first database schema for daily entries
-- define constraints for one entry per user per date
+- create the reusable Supabase client setup in the app
+- continue with authentication and data access
