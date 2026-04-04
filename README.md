@@ -302,6 +302,20 @@ Key decisions:
 - browser and server code use separate client utilities
 - cookie-based session handling is part of the backend/auth foundation
 
+### Update 8 — Supabase SSR middleware
+
+Added middleware for the Supabase SSR setup in Next.js.
+
+Completed in this step:
+- added a reusable `updateSession` proxy helper
+- added root-level Next.js middleware
+- configured cookie-based session refresh for server-side auth flows
+
+Key decisions:
+- the project follows the Supabase SSR guidance for Next.js as closely as possible
+- auth session refresh is handled before server-side rendering
+- browser, server, and middleware responsibilities are split into separate Supabase utilities
+
 Next up:
-- add middleware for session refresh
 - begin authentication setup
+- connect authenticated users to `daily_entries`
