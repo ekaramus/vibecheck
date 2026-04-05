@@ -90,7 +90,7 @@ npm run dev
 - [x] Issue 4: Setup backend
 - [x] Issue 5: Authentication
 - [x] Issue 6: Data layer
-- [ ] Issue 7: React Query
+- [x] Issue 7: React Query
 - [ ] Issue 8: Morning form
 - [ ] Issue 9: Evening form
 - [ ] Issue 10: Daily flow
