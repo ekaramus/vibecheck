@@ -6,13 +6,6 @@ import { entryQueryKeys } from "./queryKeys";
 
 async function saveEntry(input: CreateDailyEntryInput): Promise<DailyEntry> {
   
-    const response1 = await fetch("/api/entries/by-date?date=2026-04-05");
-
-    const text = await response1.text();
-    console.log("status:", response1.status);
-    console.log("body:", text);
-  
-  
     const response = await fetch("/api/entries/upsert", {
     method: "POST",
     credentials: "include",
