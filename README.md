@@ -89,7 +89,7 @@ npm run dev
 - [x] Issue 3: Domain models
 - [x] Issue 4: Setup backend
 - [x] Issue 5: Authentication
-- [ ] Issue 6: Data layer
+- [x] Issue 6: Data layer
 - [ ] Issue 7: React Query
 - [ ] Issue 8: Morning form
 - [ ] Issue 9: Evening form
