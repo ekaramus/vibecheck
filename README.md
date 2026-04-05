@@ -88,7 +88,7 @@ npm run dev
 - [x] Issue 2: Project structure
 - [x] Issue 3: Domain models
 - [x] Issue 4: Setup backend
-- [ ] Issue 5: Authentication
+- [x] Issue 5: Authentication
 - [ ] Issue 6: Data layer
 - [ ] Issue 7: React Query
 - [ ] Issue 8: Morning form
@@ -147,6 +147,10 @@ Completed so far:
 - Vitest setup for unit testing
 - Supabase project setup
 - local Supabase connection verified
+- initial `daily_entries` database schema
+- Row Level Security policies for user-owned entries
+- Supabase SSR setup for browser, server, and middleware
+- email and password authentication flow
 
 Initial setup decisions:
 - using `src/` directory
@@ -155,10 +159,24 @@ Initial setup decisions:
 - deferring React Compiler for now
 
 Backend decisions so far:
-- using Supabase for persistence and future authentication
+- using Supabase for persistence and authentication
 - enabling Data API for app integration
 - enabling automatic RLS for safer defaults
 - keeping secrets out of the repository through `.env.local`
+- storing only source fields for derived entry status
+- keeping `goal` text optional by design
+
+Authentication status:
+- email and password sign-up is available
+- email and password login is available
+- email confirmation flow is enabled
+- sign-out is implemented
+- protected server-side access is working through the Supabase SSR setup
+
+Planned authentication extensions:
+- GitHub login may be added later
+- Google login may be added later
+- one-time link / magic link login may be added later
 
 Current structure includes:
 - `src/app`
@@ -316,6 +334,21 @@ Key decisions:
 - auth session refresh is handled before server-side rendering
 - browser, server, and middleware responsibilities are split into separate Supabase utilities
 
+### Update 9 — Authentication
+
+Implemented the first authentication flow using Supabase Auth with the SSR setup.
+
+Completed in this step:
+- added sign-up and login pages
+- added email confirmation handling
+- added sign-out support
+- added a protected authenticated route
+- verified server-side authenticated access through the Supabase SSR setup
+
+Key decisions:
+- v1 authentication uses email and password for a familiar and reliable product flow
+- browser, server, and middleware work together through the Supabase SSR setup
+- the auth structure leaves room for future extensions such as GitHub, Google, or magic link login
+
 Next up:
-- begin authentication setup
-- connect authenticated users to `daily_entries`
+- Issue 6 — Data layer
