@@ -17,8 +17,7 @@ export interface DailyEntry {
 
 export interface CreateDailyEntryInput {
   date: string;
-  intent: string;
-  goal: string;
+  goal?: string;
   goalCompleted?: boolean;
   morningEnergy?: ReflectionLevel;
   eveningEngagement?: ReflectionLevel;
