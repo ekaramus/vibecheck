@@ -4,7 +4,7 @@ A production-style frontend project built to practice a senior-level mindset thr
 
 ## Overview
 
-This project is a daily productivity tracking app where users log their intent, goals, and outcomes for the day. The goal is not just to build a working interface, but to create a product that helps users reflect on patterns, measure consistency, and gain useful insights over time.
+This project is a daily productivity tracking app where users log their goals and outcomes for the day. The goal is not just to build a working interface, but to create a product that helps users reflect on patterns, measure consistency, and gain useful insights over time.
 
 This project is also meant to showcase:
 - strong frontend architecture
