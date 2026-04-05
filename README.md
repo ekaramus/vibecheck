@@ -153,6 +153,8 @@ Completed so far:
 - email and password authentication flow
 - server-side data layer for `daily_entries`
 - unit tests for data mappers and server-side entry API functions
+- selective React Query setup for interactive entry flows
+- passing hook tests for the first React Query entry hooks
 
 Initial setup decisions:
 - using `src/` directory
@@ -187,6 +189,13 @@ Data layer status:
 - `user_id` is always derived from the authenticated session
 - data layer functions are covered by unit tests and manually verified against Supabase
 
+React Query status:
+- React Query provider is set up at the app level
+- entry query keys are defined
+- route handlers are available for entry reads and writes
+- the first React Query hooks are in place for interactive entry flows
+- hook-level tests are passing
+
 Current structure includes:
 - `src/app`
 - `src/features/entries`
@@ -201,7 +210,7 @@ Testing setup includes:
 - status derivation tests for entry business logic
 - unit tests for entry data mappers
 - unit tests for server-side `daily_entries` API functions
-
+- passing React Query hook tests
 ## Development Notes
 
 ### Update 1
@@ -392,5 +401,39 @@ Verification:
 - read and write functions are covered by mocked Vitest unit tests
 - the flow was manually verified against the real Supabase project
 
+### Update 11 — Selective React Query integration
+
+Integrated React Query for the interactive entry flows where client-managed server state improves the UX.
+
+Completed in this step:
+- added React Query provider setup
+- added stable query keys for entries
+- added client-facing API route handlers for entry queries and mutations
+- added the first React Query hooks for interactive entry flows
+- added and stabilized hook-level tests for the React Query layer
+
+Added React Query pieces:
+- `ReactQueryProvider`
+- `queryClient`
+- `entryQueryKeys`
+- `useEntryByDate`
+- `useEntriesByDateRange`
+- `useUpsertDailyEntry`
+
+Key decisions:
+- the app keeps the server-only data layer as the core source of truth
+- React Query is introduced selectively, not as the default for all data fetching
+- route handlers bridge client hooks to the existing server-side data layer
+- React Query is used where caching, mutation handling, and interactive updates will matter most in future issues
+
+Implementation note:
+- route handler naming must match the expected URL structure exactly (for example `by-date`, not `byDate`) to avoid HTML responses being returned to JSON-based hooks
+
+Verification:
+- provider setup is working
+- route handlers are working
+- React Query hooks are working
+- hook-level tests are passing
+
 Next up:
-- Issue 7 — React Query
+- use the hooks in the first interactive entry screen
