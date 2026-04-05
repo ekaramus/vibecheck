@@ -151,6 +151,8 @@ Completed so far:
 - Row Level Security policies for user-owned entries
 - Supabase SSR setup for browser, server, and middleware
 - email and password authentication flow
+- server-side data layer for `daily_entries`
+- unit tests for data mappers and server-side entry API functions
 
 Initial setup decisions:
 - using `src/` directory
@@ -173,10 +175,17 @@ Authentication status:
 - sign-out is implemented
 - protected server-side access is working through the Supabase SSR setup
 
-Planned authentication extensions:
-- GitHub login may be added later
-- Google login may be added later
-- one-time link / magic link login may be added later
+Possible future authentication extensions:
+- GitHub login
+- Google login
+- one-time link / magic link login
+
+Data layer status:
+- server-only entry access is centralized in separate API files
+- read and write operations use the authenticated Supabase server client
+- database naming is mapped inside the API layer
+- `user_id` is always derived from the authenticated session
+- data layer functions are covered by unit tests and manually verified against Supabase
 
 Current structure includes:
 - `src/app`
@@ -190,6 +199,8 @@ Current structure includes:
 Testing setup includes:
 - Vitest for unit tests
 - status derivation tests for entry business logic
+- unit tests for entry data mappers
+- unit tests for server-side `daily_entries` API functions
 
 ## Development Notes
 
@@ -350,5 +361,36 @@ Key decisions:
 - browser, server, and middleware work together through the Supabase SSR setup
 - the auth structure leaves room for future extensions such as GitHub, Google, or magic link login
 
+### Update 10 — Server-side data layer
+
+Implemented the first server-only data layer for `daily_entries`.
+
+Completed in this step:
+- added separate server-side API files for reading and writing daily entries
+- added mapping utilities to keep database naming inside the data layer
+- kept `user_id` ownership derived from the authenticated session
+- added unit tests for data mappers
+- added unit tests for each server-side entry API file
+- manually verified the real flow against Supabase
+
+Added API functions:
+- `getEntryByDate`
+- `getEntriesByDateRange`
+- `createDailyEntry`
+- `updateDailyEntry`
+- `upsertDailyEntry`
+
+Key decisions:
+- the data layer is server-only
+- each API function lives in a separate file
+- Supabase queries are centralized and not scattered across UI code
+- camelCase app types are mapped to snake_case database fields inside the API layer
+- authenticated ownership is enforced both by RLS and by deriving `user_id` from the server session
+
+Verification:
+- mapper logic is covered by unit tests
+- read and write functions are covered by mocked Vitest unit tests
+- the flow was manually verified against the real Supabase project
+
 Next up:
-- Issue 6 — Data layer
+- Issue 7 — React Query
