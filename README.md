@@ -91,7 +91,7 @@ npm run dev
 - [x] Issue 5: Authentication
 - [x] Issue 6: Data layer
 - [x] Issue 7: React Query
-- [ ] Issue 8: Morning form
+- [x] Issue 8: Morning form
 - [ ] Issue 9: Evening form
 - [ ] Issue 10: Daily flow
 - [ ] Issue 11: Dashboard
@@ -155,6 +155,8 @@ Completed so far:
 - unit tests for data mappers and server-side entry API functions
 - selective React Query setup for interactive entry flows
 - passing hook tests for the first React Query entry hooks
+- morning check-in form for today’s entry
+- basic UI styling for dashboard, morning form, and authentication pages
 
 Initial setup decisions:
 - using `src/` directory
@@ -196,21 +198,18 @@ React Query status:
 - the first React Query hooks are in place for interactive entry flows
 - hook-level tests are passing
 
-Current structure includes:
-- `src/app`
-- `src/features/entries`
-- `src/features/analytics`
-- `src/features/auth`
-- `src/shared`
-- `tests/e2e`
-- `tests/integration`
+Morning form status:
+- today’s entry is preloaded into the form
+- morning energy is required
+- goal is optional
+- saving uses upsert to support both create and update
+- the first real daily check-in flow is now available
 
-Testing setup includes:
-- Vitest for unit tests
-- status derivation tests for entry business logic
-- unit tests for entry data mappers
-- unit tests for server-side `daily_entries` API functions
-- passing React Query hook tests
+UI status:
+- basic Tailwind-based styling has been added
+- dashboard and auth pages now use a cleaner card-based layout
+- this is an initial styling pass, with further polish planned later
+
 ## Development Notes
 
 ### Update 1
@@ -435,5 +434,36 @@ Verification:
 - React Query hooks are working
 - hook-level tests are passing
 
+### Update 12 — Morning form and initial UI styling
+
+Added the first real daily check-in form and introduced a basic UI layer for the dashboard and authentication screens.
+
+Completed in this step:
+- added the morning check-in form
+- preloaded today’s entry into the form
+- used React Query for loading and saving the morning entry
+- saved the form through `upsert` to support both create and update flows
+- kept the goal optional and morning energy required
+- added initial styling to the dashboard, morning form, login page, and sign-up page
+
+Morning form behavior:
+- loads today’s existing entry if one already exists
+- pre-fills the goal and morning energy when data is available
+- allows saving with only morning energy
+- blocks submit if morning energy is not selected
+- updates the existing entry for the same day instead of creating duplicates
+
+UI decisions:
+- kept the layout intentionally simple and calm
+- styled the form with a card-based layout and clearer spacing hierarchy
+- used lightweight Tailwind utility styling for inputs, buttons, and feedback states
+- treated this as a baseline UI layer rather than final polish
+
+Key decisions:
+- morning check-in remains minimal by design
+- notes are not included in this step
+- goal text stays optional
+- React Query is used for the interactive entry flow, while the rest of the app can still remain server-first where appropriate
+
 Next up:
-- use the hooks in the first interactive entry screen
+- Issue 9 — Evening form
