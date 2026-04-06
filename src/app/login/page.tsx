@@ -9,24 +9,79 @@ export default async function LoginPage({
   const { message } = await searchParams;
 
   return (
-    <main>
-      <h1>Log in</h1>
+    <main className="min-h-screen bg-neutral-50 px-4 py-10">
+      <div className="mx-auto flex w-full max-w-md flex-col gap-8">
+        <header className="space-y-2">
+          <p className="text-sm font-medium text-neutral-500">Authentication</p>
+          <h1 className="text-3xl font-semibold tracking-tight text-neutral-900">
+            Welcome back
+          </h1>
+          <p className="text-sm text-neutral-600">
+            Log in to access your daily entries, check-ins, and progress.
+          </p>
+        </header>
 
-      <form action={login}>
-        <label htmlFor="email">Email</label>
-        <input id="email" name="email" type="email" required />
+        <section className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm">
+          <form action={login} className="space-y-5">
+            <div className="space-y-2">
+              <label
+                htmlFor="email"
+                className="block text-sm font-medium text-neutral-800"
+              >
+                Email
+              </label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                className="w-full rounded-xl border border-neutral-300 bg-white px-4 py-3 text-sm text-neutral-900 outline-none transition focus:border-neutral-500 focus:ring-2 focus:ring-neutral-200"
+                placeholder="you@example.com"
+              />
+            </div>
 
-        <label htmlFor="password">Password</label>
-        <input id="password" name="password" type="password" required />
+            <div className="space-y-2">
+              <label
+                htmlFor="password"
+                className="block text-sm font-medium text-neutral-800"
+              >
+                Password
+              </label>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                required
+                className="w-full rounded-xl border border-neutral-300 bg-white px-4 py-3 text-sm text-neutral-900 outline-none transition focus:border-neutral-500 focus:ring-2 focus:ring-neutral-200"
+                placeholder="Enter your password"
+              />
+            </div>
 
-        <button type="submit">Log in</button>
-      </form>
+            <button
+              type="submit"
+              className="inline-flex w-full items-center justify-center rounded-xl bg-neutral-900 px-4 py-3 text-sm font-medium text-white transition hover:bg-neutral-800"
+            >
+              Log in
+            </button>
+          </form>
 
-      {message ? <p>{message}</p> : null}
+          {message ? (
+            <div className="mt-4 rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm text-neutral-700">
+              {message}
+            </div>
+          ) : null}
 
-      <p>
-        Don&apos;t have an account? <Link href="/sign-up">Sign up</Link>
-      </p>
+          <p className="mt-6 text-sm text-neutral-600">
+            Don&apos;t have an account?{" "}
+            <Link
+              href="/sign-up"
+              className="font-medium text-neutral-900 underline underline-offset-4"
+            >
+              Sign up
+            </Link>
+          </p>
+        </section>
+      </div>
     </main>
   );
 }
