@@ -46,7 +46,7 @@ function createMutationMock() {
     failureReason: null,
     isIdle: true,
     isPaused: false,
-  };
+  }  as unknown as ReturnType<typeof useUpsertDailyEntry>;
 }
 
 describe("EveningEntryForm", () => {
@@ -120,7 +120,7 @@ describe("EveningEntryForm", () => {
   it("blocks submit when required evening fields are missing", async () => {
     const mutation = createMutationMock();
     mockedUseUpsertDailyEntry.mockReturnValue(
-      mutation as unknown as ReturnType<typeof useUpsertDailyEntry>,
+      mutation,
     );
 
     render(<EveningEntryForm date="2026-04-06" />);
@@ -136,7 +136,7 @@ describe("EveningEntryForm", () => {
   it("calls the upsert mutation with the expected payload", async () => {
     const mutation = createMutationMock();
     mockedUseUpsertDailyEntry.mockReturnValue(
-      mutation as unknown as ReturnType<typeof useUpsertDailyEntry>,
+      mutation,
     );
 
     render(<EveningEntryForm date="2026-04-06" />);
@@ -185,7 +185,7 @@ describe("EveningEntryForm", () => {
     });
 
     mockedUseUpsertDailyEntry.mockReturnValue(
-      mutation as unknown as ReturnType<typeof useUpsertDailyEntry>,
+      mutation,
     );
 
     render(<EveningEntryForm date="2026-04-06" />);
@@ -205,7 +205,7 @@ describe("EveningEntryForm", () => {
     });
 
     mockedUseUpsertDailyEntry.mockReturnValue(
-      mutation as unknown as ReturnType<typeof useUpsertDailyEntry>,
+      mutation,
     );
 
     render(<EveningEntryForm date="2026-04-06" />);

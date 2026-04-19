@@ -52,7 +52,7 @@ function createMutationMock() {
     failureReason: null,
     isIdle: true,
     isPaused: false,
-  };
+  } as unknown as ReturnType<typeof useUpsertDailyEntry>;
 }
 
 describe("MorningEntryForm", () => {
@@ -60,9 +60,7 @@ describe("MorningEntryForm", () => {
     vi.clearAllMocks();
 
     mockedUseEntryByDate.mockReturnValue(createEntryQueryMock());
-    mockedUseUpsertDailyEntry.mockReturnValue(createMutationMock() as ReturnType<
-      typeof useUpsertDailyEntry
-    >);
+    mockedUseUpsertDailyEntry.mockReturnValue(createMutationMock());
   });
 
   it("shows loading state while today’s entry is being fetched", () => {
@@ -106,7 +104,7 @@ describe("MorningEntryForm", () => {
   it("allows saving with only morningEnergy", async () => {
     const mutation = createMutationMock();
     mockedUseUpsertDailyEntry.mockReturnValue(
-      mutation as ReturnType<typeof useUpsertDailyEntry>,
+      mutation,
     );
 
     render(<MorningEntryForm date="2026-04-06" />);
@@ -129,7 +127,7 @@ describe("MorningEntryForm", () => {
   it("blocks submit when morningEnergy is missing", async () => {
     const mutation = createMutationMock();
     mockedUseUpsertDailyEntry.mockReturnValue(
-      mutation as ReturnType<typeof useUpsertDailyEntry>,
+      mutation,
     );
 
     render(<MorningEntryForm date="2026-04-06" />);
@@ -146,7 +144,7 @@ describe("MorningEntryForm", () => {
   it("calls the upsert mutation with the expected payload", async () => {
     const mutation = createMutationMock();
     mockedUseUpsertDailyEntry.mockReturnValue(
-      mutation as ReturnType<typeof useUpsertDailyEntry>,
+      mutation,
     );
 
     render(<MorningEntryForm date="2026-04-06" />);
@@ -187,7 +185,7 @@ describe("MorningEntryForm", () => {
     });
 
     mockedUseUpsertDailyEntry.mockReturnValue(
-      mutation as ReturnType<typeof useUpsertDailyEntry>,
+      mutation,
     );
 
     render(<MorningEntryForm date="2026-04-06" />);
@@ -205,7 +203,7 @@ describe("MorningEntryForm", () => {
     });
 
     mockedUseUpsertDailyEntry.mockReturnValue(
-      mutation as ReturnType<typeof useUpsertDailyEntry>,
+      mutation,
     );
 
     render(<MorningEntryForm date="2026-04-06" />);
