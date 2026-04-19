@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/shared/lib/supabase/server";
 import { MorningEntryForm } from "@/features/entries/components/MorningEntryForm";
+import { EveningEntryForm } from "@/features/entries/components/EveningEntryForm";
 
 function getTodayDateString() {
   return new Date().toISOString().slice(0, 10);
@@ -47,6 +48,21 @@ export default async function DashboardPage() {
 
           <MorningEntryForm date={today} />
         </section>
+
+         <section className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm">
+          <div className="mb-6 space-y-1">
+            <h2 className="text-xl font-semibold text-neutral-900">
+              Evening reflection
+            </h2>
+            <p className="text-sm text-neutral-600">
+              Reflect on whether you achieved your goal and how the day felt in
+              terms of engagement and productivity.
+            </p>
+          </div>
+
+          <EveningEntryForm date={today} />
+        </section>
+        
       </div>
     </main>
   );
