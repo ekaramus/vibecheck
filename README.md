@@ -56,10 +56,6 @@ tests/
 
 ```
 
-## Current Status
-
-Project initialized with Next.js and TypeScript.
-
 ## Why This Project
 
 This project is designed to practice product-minded frontend development, not just implementation.
@@ -92,7 +88,7 @@ npm run dev
 - [x] Issue 6: Data layer
 - [x] Issue 7: React Query
 - [x] Issue 8: Morning form
-- [ ] Issue 9: Evening form
+- [x] Issue 9: Evening form
 - [ ] Issue 10: Daily flow
 - [ ] Issue 11: Dashboard
 - [ ] Issue 12: UX states
@@ -156,7 +152,9 @@ Completed so far:
 - selective React Query setup for interactive entry flows
 - passing hook tests for the first React Query entry hooks
 - morning check-in form for today’s entry
-- basic UI styling for dashboard, morning form, and authentication pages
+- evening reflection form for today’s entry
+- focused component tests for morning and evening forms
+- basic UI styling for dashboard, morning form, evening form, and authentication pages
 
 Initial setup decisions:
 - using `src/` directory
@@ -205,9 +203,18 @@ Morning form status:
 - saving uses upsert to support both create and update
 - the first real daily check-in flow is now available
 
+Evening form status:
+- today’s entry is preloaded into the form
+- `goalCompleted` is required
+- evening engagement is required
+- evening productivity is required
+- saving uses upsert to support both create and update
+- the second half of the daily check-in flow is now available
+
 UI status:
 - basic Tailwind-based styling has been added
 - dashboard and auth pages now use a cleaner card-based layout
+- both the morning and evening forms use the same visual language and interaction patterns
 - this is an initial styling pass, with further polish planned later
 
 ## Development Notes
@@ -465,5 +472,43 @@ Key decisions:
 - goal text stays optional
 - React Query is used for the interactive entry flow, while the rest of the app can still remain server-first where appropriate
 
+### Update 13 — Evening form
+
+Added the end-of-day reflection flow and completed the second half of the daily entry experience.
+
+Completed in this step:
+- added the evening reflection form
+- preloaded today’s entry into the form
+- used React Query for loading and saving the evening entry
+- saved the form through `upsert` to support both create and update flows
+- required the user to select goal completion, evening engagement, and evening productivity
+- added focused component tests for the main evening form flows
+
+Evening form behavior:
+- loads today’s existing entry if one already exists
+- pre-fills goal completion and evening reflection values when data is available
+- blocks submit if any required evening field is missing
+- updates the existing entry for the same day instead of creating duplicates
+- allows evening reflection even if no written goal text was entered earlier
+
+Testing scope:
+- loading state while today’s entry is fetched
+- preloading existing evening values
+- required-field validation
+- expected upsert payload
+- success feedback
+- error feedback
+
+UI decisions:
+- kept the evening form visually aligned with the morning form
+- reused the same card-based layout and selectable option styling
+- kept the reflection flow simple and focused rather than turning it into a larger journaling form
+
+Key decisions:
+- the evening form stays minimal by design
+- notes are still excluded at this stage
+- saving uses the same upsert-based daily-entry model as the morning flow
+- the app now supports both morning and evening check-ins for the same day
+
 Next up:
-- Issue 9 — Evening form
+- Issue 10 — Daily flow
