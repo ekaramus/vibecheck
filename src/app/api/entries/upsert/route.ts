@@ -20,6 +20,8 @@ export async function POST(request: NextRequest) {
       morningEnergy: body.morningEnergy,
       eveningEngagement: body.eveningEngagement,
       eveningProductivity: body.eveningProductivity,
+      morningCompleted: body.morningCompleted,
+      eveningCompleted: body.eveningCompleted,
       notes: body.notes,
     });
 
