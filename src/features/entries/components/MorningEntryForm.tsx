@@ -1,3 +1,4 @@
+// src/features/entries/components/MorningEntryForm.tsx
 "use client";
 
 import { useEffect, useState } from "react";
@@ -27,6 +28,9 @@ export function MorningEntryForm({ date }: MorningEntryFormProps) {
   const [morningEnergy, setMorningEnergy] = useState<
     ReflectionLevel | undefined
   >(undefined);
+  const [morningCompleted, setMorningCompleted] = useState<boolean | undefined>(
+    undefined,
+  );
   const [hasInitialized, setHasInitialized] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
@@ -38,6 +42,7 @@ export function MorningEntryForm({ date }: MorningEntryFormProps) {
 
     setGoal(entryQuery.data.goal ?? "");
     setMorningEnergy(entryQuery.data.morningEnergy);
+    setMorningCompleted(entryQuery.data.morningCompleted);
     setHasInitialized(true);
   }, [entryQuery.data, hasInitialized]);
 
@@ -47,7 +52,7 @@ export function MorningEntryForm({ date }: MorningEntryFormProps) {
     }
   }, [entryQuery.data, entryQuery.isSuccess, hasInitialized]);
 
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     setSubmitError(null);
@@ -63,9 +68,11 @@ export function MorningEntryForm({ date }: MorningEntryFormProps) {
         date,
         goal: goal.trim() || undefined,
         morningEnergy,
+        morningCompleted: true,
       },
       {
         onSuccess: () => {
+          setMorningCompleted(true);
           setSuccessMessage("Morning check-in saved.");
         },
         onError: (error) => {
@@ -158,13 +165,19 @@ export function MorningEntryForm({ date }: MorningEntryFormProps) {
         </div>
       </fieldset>
 
+      {morningCompleted ? (
+        <div className="rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
+          Morning check-in completed.
+        </div>
+      ) : null}
+
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <button
           type="submit"
           disabled={isSubmitting || entryQuery.isLoading}
-          className="inline-flex min-w-[180px] items-center justify-center rounded-xl bg-neutral-900 px-4 py-3 text-sm font-medium text-white transition hover:bg-neutral-800 disabled:cursor-not-allowed disabled:bg-neutral-400"
+          className="inline-flex min-w-[220px] items-center justify-center rounded-xl bg-neutral-900 px-4 py-3 text-sm font-medium text-white transition hover:bg-neutral-800 disabled:cursor-not-allowed disabled:bg-neutral-400"
         >
-          {isSubmitting ? "Saving..." : "Save morning check-in"}
+          {isSubmitting ? "Saving..." : "Done with morning check-in"}
         </button>
 
         <div className="min-h-[20px] text-sm">
