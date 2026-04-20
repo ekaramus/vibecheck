@@ -1,4 +1,4 @@
-import { renderHook, waitFor } from "@testing-library/react";
+﻿import { renderHook, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useUpsertDailyEntry } from "./useUpsertDailyEntry";
 import { createTestQueryClient, createWrapper } from "./testUtils";
@@ -24,8 +24,8 @@ describe("useUpsertDailyEntry", () => {
           id: "1",
           date: "2026-04-05",
           goal: "Save entry",
-          goalCompleted: false,
           morningEnergy: 1,
+          morningCompleted: true,
           createdAt: "2026-04-05T08:00:00.000Z",
           updatedAt: "2026-04-05T08:00:00.000Z",
         },
@@ -43,6 +43,7 @@ describe("useUpsertDailyEntry", () => {
       date: "2026-04-05",
       goal: "Save entry",
       morningEnergy: 1,
+      morningCompleted: true,
     });
 
     await waitFor(() => {
@@ -59,10 +60,11 @@ describe("useUpsertDailyEntry", () => {
         date: "2026-04-05",
         goal: "Save entry",
         morningEnergy: 1,
+        morningCompleted: true,
       }),
     });
 
-    expect(result.current.data?.goal).toBe("Save entry");
+    expect(result.current.data?.morningCompleted).toBe(true);
 
     expect(invalidateSpy).toHaveBeenCalledWith({
       queryKey: entryQueryKeys.byDate("2026-04-05"),
