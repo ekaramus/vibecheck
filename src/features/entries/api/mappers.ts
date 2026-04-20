@@ -14,6 +14,8 @@ type DailyEntryRow = {
   morning_energy: number | null;
   evening_engagement: number | null;
   evening_productivity: number | null;
+  morning_completed: boolean | null;
+  evening_completed: boolean | null;
   notes: string | null;
   created_at: string;
   updated_at: string;
@@ -27,6 +29,8 @@ type DailyEntryInsertRow = {
   morning_energy?: ReflectionLevel | null;
   evening_engagement?: ReflectionLevel | null;
   evening_productivity?: ReflectionLevel | null;
+  morning_completed?: boolean | null;
+  evening_completed?: boolean | null;
   notes?: string | null;
 };
 
@@ -45,6 +49,8 @@ export function mapRowToDailyEntry(row: DailyEntryRow): DailyEntry {
       (row.evening_engagement as ReflectionLevel | null) ?? undefined,
     eveningProductivity:
       (row.evening_productivity as ReflectionLevel | null) ?? undefined,
+    morningCompleted: row.morning_completed ?? undefined,
+    eveningCompleted: row.evening_completed ?? undefined,
     notes: row.notes ?? undefined,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
@@ -63,6 +69,8 @@ export function mapCreateInputToInsertRow(
     morning_energy: input.morningEnergy ?? null,
     evening_engagement: input.eveningEngagement ?? null,
     evening_productivity: input.eveningProductivity ?? null,
+    morning_completed: input.morningCompleted ?? null,
+    evening_completed: input.eveningCompleted ?? null,
     notes: input.notes ?? null,
   };
 }
@@ -86,6 +94,12 @@ export function mapUpdateInputToUpdateRow(
   }
   if ("eveningProductivity" in updates) {
     payload.evening_productivity = updates.eveningProductivity ?? null;
+  }
+  if ("morningCompleted" in updates) {
+    payload.morning_completed = updates.morningCompleted ?? null;
+  }
+  if ("eveningCompleted" in updates) {
+    payload.evening_completed = updates.eveningCompleted ?? null;
   }
   if ("notes" in updates) payload.notes = updates.notes ?? null;
 
