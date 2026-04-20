@@ -10,6 +10,8 @@ export interface DailyEntry {
   morningEnergy?: ReflectionLevel;
   eveningEngagement?: ReflectionLevel; // bored -> empowered
   eveningProductivity?: ReflectionLevel; // blocked -> productive
+  morningCompleted?: boolean;
+  eveningCompleted?: boolean;
   notes?: string;
   createdAt: string;
   updatedAt: string;
@@ -22,6 +24,8 @@ export interface CreateDailyEntryInput {
   morningEnergy?: ReflectionLevel;
   eveningEngagement?: ReflectionLevel;
   eveningProductivity?: ReflectionLevel;
+  morningCompleted?: boolean;
+  eveningCompleted?: boolean;
   notes?: string;
 }
 
