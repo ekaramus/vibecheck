@@ -42,6 +42,9 @@ export function EveningEntryForm({ date }: EveningEntryFormProps) {
   const [eveningProductivity, setEveningProductivity] = useState<
     ReflectionLevel | undefined
   >(undefined);
+  const [eveningCompleted, setEveningCompleted] = useState<boolean | undefined>(
+    undefined,
+  );
 
   const [hasInitialized, setHasInitialized] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -55,6 +58,7 @@ export function EveningEntryForm({ date }: EveningEntryFormProps) {
     setGoalCompleted(entryQuery.data.goalCompleted);
     setEveningEngagement(entryQuery.data.eveningEngagement);
     setEveningProductivity(entryQuery.data.eveningProductivity);
+    setEveningCompleted(entryQuery.data.eveningCompleted);
     setHasInitialized(true);
   }, [entryQuery.data, hasInitialized]);
 
@@ -91,9 +95,11 @@ export function EveningEntryForm({ date }: EveningEntryFormProps) {
         goalCompleted,
         eveningEngagement,
         eveningProductivity,
+        eveningCompleted: true,
       },
       {
         onSuccess: () => {
+          setEveningCompleted(true);
           setSuccessMessage("Evening reflection saved.");
         },
         onError: (error) => {
@@ -265,13 +271,19 @@ export function EveningEntryForm({ date }: EveningEntryFormProps) {
         </div>
       </fieldset>
 
+      {eveningCompleted ? (
+        <div className="rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
+          Evening reflection completed.
+        </div>
+      ) : null}
+
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <button
           type="submit"
           disabled={isSubmitting || entryQuery.isLoading}
-          className="inline-flex min-w-[180px] items-center justify-center rounded-xl bg-neutral-900 px-4 py-3 text-sm font-medium text-white transition hover:bg-neutral-800 disabled:cursor-not-allowed disabled:bg-neutral-400"
+          className="inline-flex min-w-[220px] items-center justify-center rounded-xl bg-neutral-900 px-4 py-3 text-sm font-medium text-white transition hover:bg-neutral-800 disabled:cursor-not-allowed disabled:bg-neutral-400"
         >
-          {isSubmitting ? "Saving..." : "Save evening reflection"}
+          {isSubmitting ? "Saving..." : "Done with evening reflection"}
         </button>
 
         <div className="min-h-[20px] text-sm">
