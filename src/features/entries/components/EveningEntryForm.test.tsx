@@ -1,10 +1,8 @@
-import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { EveningEntryForm } from "./EveningEntryForm";
 import { useEntryByDate } from "../hooks/useEntryByDate";
 import { useUpsertDailyEntry } from "../hooks/useUpsertDailyEntry";
-import { CreateDailyEntryInput, DailyEntry } from "../types";
-import { UseMutationResult } from "@tanstack/react-query";
 
 vi.mock("../hooks/useEntryByDate", () => ({
   useEntryByDate: vi.fn(),
@@ -46,7 +44,7 @@ function createMutationMock() {
     failureReason: null,
     isIdle: true,
     isPaused: false,
-  }  as unknown as ReturnType<typeof useUpsertDailyEntry>;
+  } as unknown as ReturnType<typeof useUpsertDailyEntry>;
 }
 
 describe("EveningEntryForm", () => {
@@ -54,14 +52,7 @@ describe("EveningEntryForm", () => {
     vi.clearAllMocks();
 
     mockedUseEntryByDate.mockReturnValue(createEntryQueryMock());
-    mockedUseUpsertDailyEntry.mockReturnValue(
-        createMutationMock() as unknown as UseMutationResult<
-            DailyEntry,
-            Error,
-            CreateDailyEntryInput,
-            unknown
-        >,
-    );
+    mockedUseUpsertDailyEntry.mockReturnValue(createMutationMock());
   });
 
   afterEach(() => {
@@ -77,7 +68,6 @@ describe("EveningEntryForm", () => {
     );
 
     render(<EveningEntryForm date="2026-04-06" />);
-
     expect(screen.getByText("Loading today's entry...")).toBeInTheDocument();
   });
 
@@ -90,6 +80,7 @@ describe("EveningEntryForm", () => {
           goalCompleted: true,
           eveningEngagement: 1,
           eveningProductivity: -1,
+          eveningCompleted: true,
           createdAt: "2026-04-06T08:00:00.000Z",
           updatedAt: "2026-04-06T20:00:00.000Z",
         },
@@ -98,16 +89,12 @@ describe("EveningEntryForm", () => {
 
     render(<EveningEntryForm date="2026-04-06" />);
 
-    const yesRadio = screen.getByRole("radio", { name: /Yes/i }) as HTMLInputElement;
-    
-    const engagementFieldset = screen.getByText("Evening engagement").closest("fieldset")!;
-    const empoweredRadio = within(engagementFieldset).getByRole("radio", {
-      name: /Empowered/i,
+    const yesRadio = screen.getByRole("radio", { name: /^Yes$/i }) as HTMLInputElement;
+    const empoweredRadio = screen.getByRole("radio", {
+      name: /^Empowered engagement$/i,
     }) as HTMLInputElement;
-    
-    const productivityFieldset = screen.getByText("Evening productivity").closest("fieldset")!;
-    const blockedRadio = within(productivityFieldset).getByRole("radio", {
-      name: /Blocked/i,
+    const blockedRadio = screen.getByRole("radio", {
+      name: /^Blocked productivity$/i,
     }) as HTMLInputElement;
 
     await waitFor(() => {
@@ -119,13 +106,11 @@ describe("EveningEntryForm", () => {
 
   it("blocks submit when required evening fields are missing", async () => {
     const mutation = createMutationMock();
-    mockedUseUpsertDailyEntry.mockReturnValue(
-      mutation,
-    );
+    mockedUseUpsertDailyEntry.mockReturnValue(mutation);
 
     render(<EveningEntryForm date="2026-04-06" />);
 
-    fireEvent.click(screen.getByRole("button", { name: /save evening reflection/i }));
+    fireEvent.click(screen.getByRole("button", { name: /done with evening reflection/i }));
 
     expect(
       await screen.findByText("Please select whether you completed your goal."),
@@ -135,23 +120,14 @@ describe("EveningEntryForm", () => {
 
   it("calls the upsert mutation with the expected payload", async () => {
     const mutation = createMutationMock();
-    mockedUseUpsertDailyEntry.mockReturnValue(
-      mutation,
-    );
+    mockedUseUpsertDailyEntry.mockReturnValue(mutation);
 
     render(<EveningEntryForm date="2026-04-06" />);
 
-    fireEvent.click(screen.getByRole("radio", { name: /No/i }));
-    
-    // Use within() to scope the query to the "Evening engagement" fieldset
-    const engagementFieldset = screen.getByText("Evening engagement").closest("fieldset")!;
-    fireEvent.click(within(engagementFieldset).getByRole("radio", { name: /Neutral/i }));
-    
-    // Use within() to scope the query to the "Evening productivity" fieldset
-    const productivityFieldset = screen.getByText("Evening productivity").closest("fieldset")!;
-    fireEvent.click(within(productivityFieldset).getByRole("radio", { name: /Productive/i }));
-    
-    fireEvent.click(screen.getByRole("button", { name: /save evening reflection/i }));
+    fireEvent.click(screen.getByRole("radio", { name: /^No$/i }));
+    fireEvent.click(screen.getByRole("radio", { name: /^Neutral engagement$/i }));
+    fireEvent.click(screen.getByRole("radio", { name: /^Productive productivity$/i }));
+    fireEvent.click(screen.getByRole("button", { name: /done with evening reflection/i }));
 
     await waitFor(() => {
       expect(mutation.mutate).toHaveBeenCalledTimes(1);
@@ -163,6 +139,7 @@ describe("EveningEntryForm", () => {
       goalCompleted: false,
       eveningEngagement: 0,
       eveningProductivity: 1,
+      eveningCompleted: true,
     });
   });
 
@@ -176,6 +153,7 @@ describe("EveningEntryForm", () => {
           goalCompleted: payload.goalCompleted,
           eveningEngagement: payload.eveningEngagement,
           eveningProductivity: payload.eveningProductivity,
+          eveningCompleted: true,
           createdAt: "2026-04-06T08:00:00.000Z",
           updatedAt: "2026-04-06T20:00:00.000Z",
         },
@@ -184,16 +162,14 @@ describe("EveningEntryForm", () => {
       );
     });
 
-    mockedUseUpsertDailyEntry.mockReturnValue(
-      mutation,
-    );
+    mockedUseUpsertDailyEntry.mockReturnValue(mutation);
 
     render(<EveningEntryForm date="2026-04-06" />);
 
-    fireEvent.click(screen.getByRole("radio", { name: /Yes/i }));
-    fireEvent.click(screen.getByRole("radio", { name: /Empowered/i }));
-    fireEvent.click(screen.getByRole("radio", { name: /Productive/i }));
-    fireEvent.click(screen.getByRole("button", { name: /save evening reflection/i }));
+    fireEvent.click(screen.getByRole("radio", { name: /^Yes$/i }));
+    fireEvent.click(screen.getByRole("radio", { name: /^Empowered engagement$/i }));
+    fireEvent.click(screen.getByRole("radio", { name: /^Productive productivity$/i }));
+    fireEvent.click(screen.getByRole("button", { name: /done with evening reflection/i }));
 
     expect(await screen.findByText("Evening reflection saved.")).toBeInTheDocument();
   });
@@ -211,9 +187,9 @@ describe("EveningEntryForm", () => {
     render(<EveningEntryForm date="2026-04-06" />);
 
     fireEvent.click(screen.getByRole("radio", { name: /Yes/i }));
-    fireEvent.click(screen.getByRole("radio", { name: /Empowered/i }));
-    fireEvent.click(screen.getByRole("radio", { name: /Productive/i }));
-    fireEvent.click(screen.getByRole("button", { name: /save evening reflection/i }));
+    fireEvent.click(screen.getByRole("radio", { name: /Empowered engagement/i }));
+    fireEvent.click(screen.getByRole("radio", { name: /Productive productivity/i }));
+    fireEvent.click(screen.getByRole("button", { name: /done with evening reflection/i }));
 
     expect(
       await screen.findByText("Failed to save evening reflection"),
