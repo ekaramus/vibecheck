@@ -18,10 +18,6 @@ vi.mock("../hooks/useUpsertDailyEntry", () => ({
   useUpsertDailyEntry: vi.fn(),
 }));
 
-afterEach(() => {
-  cleanup();
-});
-
 const mockedUseEntryByDate = vi.mocked(useEntryByDate);
 const mockedUseUpsertDailyEntry = vi.mocked(useUpsertDailyEntry);
 
@@ -63,6 +59,10 @@ describe("MorningEntryForm", () => {
     mockedUseUpsertDailyEntry.mockReturnValue(createMutationMock());
   });
 
+  afterEach(() => {
+    cleanup();
+  });
+
   it("shows loading state while today’s entry is being fetched", () => {
     mockedUseEntryByDate.mockReturnValue(
       createEntryQueryMock({
@@ -72,7 +72,6 @@ describe("MorningEntryForm", () => {
     );
 
     render(<MorningEntryForm date="2026-04-06" />);
-
     expect(screen.getByText("Loading today's entry...")).toBeInTheDocument();
   });
 
@@ -84,6 +83,7 @@ describe("MorningEntryForm", () => {
           date: "2026-04-06",
           goal: "Write docs",
           morningEnergy: 1,
+          morningCompleted: true,
           createdAt: "2026-04-06T08:00:00.000Z",
           updatedAt: "2026-04-06T08:00:00.000Z",
         },
@@ -93,7 +93,7 @@ describe("MorningEntryForm", () => {
     render(<MorningEntryForm date="2026-04-06" />);
 
     const goalInput = screen.getByLabelText(/goal for today/i) as HTMLInputElement;
-    const highRadio = screen.getByRole("radio", { name: /high/i }) as HTMLInputElement;
+    const highRadio = screen.getByRole("radio", { name: "High Focused, ready to go" }) as HTMLInputElement;
 
     await waitFor(() => {
       expect(goalInput.value).toBe("Write docs");
@@ -109,8 +109,8 @@ describe("MorningEntryForm", () => {
 
     render(<MorningEntryForm date="2026-04-06" />);
 
-    fireEvent.click(screen.getByRole("radio", { name: /neutral/i }));
-    fireEvent.click(screen.getByRole("button", { name: /save morning check-in/i }));
+    fireEvent.click(screen.getByRole("radio", { name: "Neutral Steady, balanced" }));
+    fireEvent.click(screen.getByRole("button", { name: /done with morning check-in/i }));
 
     await waitFor(() => {
       expect(mutation.mutate).toHaveBeenCalledTimes(1);
@@ -121,21 +121,17 @@ describe("MorningEntryForm", () => {
       date: "2026-04-06",
       goal: undefined,
       morningEnergy: 0,
+      morningCompleted: true,
     });
   });
 
   it("blocks submit when morningEnergy is missing", async () => {
     const mutation = createMutationMock();
-    mockedUseUpsertDailyEntry.mockReturnValue(
-      mutation,
-    );
+    mockedUseUpsertDailyEntry.mockReturnValue(mutation);
 
     render(<MorningEntryForm date="2026-04-06" />);
 
-    fireEvent.change(screen.getByLabelText(/goal for today/i), {
-      target: { value: "Prepare agenda" },
-    });
-    fireEvent.click(screen.getByRole("button", { name: /save morning check-in/i }));
+    fireEvent.click(screen.getByRole("button", { name: /done with morning check-in/i }));
 
     expect(await screen.findByText("Please select your morning energy.")).toBeInTheDocument();
     expect(mutation.mutate).not.toHaveBeenCalled();
@@ -143,17 +139,15 @@ describe("MorningEntryForm", () => {
 
   it("calls the upsert mutation with the expected payload", async () => {
     const mutation = createMutationMock();
-    mockedUseUpsertDailyEntry.mockReturnValue(
-      mutation,
-    );
+    mockedUseUpsertDailyEntry.mockReturnValue(mutation);
 
     render(<MorningEntryForm date="2026-04-06" />);
 
     fireEvent.change(screen.getByLabelText(/goal for today/i), {
-      target: { value: "  Finish issue 8  " },
+      target: { value: "  Finish issue 10  " },
     });
-    fireEvent.click(screen.getByRole("radio", { name: /low/i }));
-    fireEvent.click(screen.getByRole("button", { name: /save morning check-in/i }));
+    fireEvent.click(screen.getByRole("radio", { name: "Low Slow start, low energy" }));
+    fireEvent.click(screen.getByRole("button", { name: /done with morning check-in/i }));
 
     await waitFor(() => {
       expect(mutation.mutate).toHaveBeenCalledTimes(1);
@@ -162,8 +156,9 @@ describe("MorningEntryForm", () => {
     const [payload] = mutation.mutate.mock.calls[0];
     expect(payload).toEqual({
       date: "2026-04-06",
-      goal: "Finish issue 8",
+      goal: "Finish issue 10",
       morningEnergy: -1,
+      morningCompleted: true,
     });
   });
 
@@ -176,6 +171,7 @@ describe("MorningEntryForm", () => {
           date: payload.date,
           goal: payload.goal,
           morningEnergy: payload.morningEnergy,
+          morningCompleted: true,
           createdAt: "2026-04-06T08:00:00.000Z",
           updatedAt: "2026-04-06T08:00:00.000Z",
         },
@@ -184,14 +180,12 @@ describe("MorningEntryForm", () => {
       );
     });
 
-    mockedUseUpsertDailyEntry.mockReturnValue(
-      mutation,
-    );
+    mockedUseUpsertDailyEntry.mockReturnValue(mutation);
 
     render(<MorningEntryForm date="2026-04-06" />);
 
-    fireEvent.click(screen.getByRole("radio", { name: /high/i }));
-    fireEvent.click(screen.getByRole("button", { name: /save morning check-in/i }));
+    fireEvent.click(screen.getByRole("radio", { name: "High Focused, ready to go" }));
+    fireEvent.click(screen.getByRole("button", { name: /done with morning check-in/i }));
 
     expect(await screen.findByText("Morning check-in saved.")).toBeInTheDocument();
   });
@@ -208,8 +202,8 @@ describe("MorningEntryForm", () => {
 
     render(<MorningEntryForm date="2026-04-06" />);
 
-    fireEvent.click(screen.getByRole("radio", { name: /high/i }));
-    fireEvent.click(screen.getByRole("button", { name: /save morning check-in/i }));
+    fireEvent.click(screen.getByRole("radio", { name: "High Focused, ready to go" }));
+    fireEvent.click(screen.getByRole("button", { name: /done with morning check-in/i }));
 
     expect(await screen.findByText("Failed to save entry")).toBeInTheDocument();
   });
