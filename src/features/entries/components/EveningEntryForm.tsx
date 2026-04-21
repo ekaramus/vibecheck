@@ -148,6 +148,7 @@ export function EveningEntryForm({ date }: EveningEntryFormProps) {
               checked={goalCompleted === true}
               onChange={() => setGoalCompleted(true)}
               className="sr-only"
+              aria-label="Yes"
             />
             <div className="space-y-1">
               <div className="text-sm font-semibold">Yes</div>
@@ -174,6 +175,7 @@ export function EveningEntryForm({ date }: EveningEntryFormProps) {
               checked={goalCompleted === false}
               onChange={() => setGoalCompleted(false)}
               className="sr-only"
+              aria-label="No"
             />
             <div className="space-y-1">
               <div className="text-sm font-semibold">No</div>
@@ -213,6 +215,7 @@ export function EveningEntryForm({ date }: EveningEntryFormProps) {
                   checked={selected}
                   onChange={() => setEveningEngagement(option.value)}
                   className="sr-only"
+                  aria-label={`${option.label} engagement`}
                 />
                 <div className="space-y-1">
                   <div className="text-sm font-semibold">{option.label}</div>
@@ -254,6 +257,7 @@ export function EveningEntryForm({ date }: EveningEntryFormProps) {
                   checked={selected}
                   onChange={() => setEveningProductivity(option.value)}
                   className="sr-only"
+                  aria-label={`${option.label} productivity`}
                 />
                 <div className="space-y-1">
                   <div className="text-sm font-semibold">{option.label}</div>
