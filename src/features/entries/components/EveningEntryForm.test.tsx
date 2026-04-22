@@ -28,9 +28,10 @@ function createEntryQueryMock(
   } as ReturnType<typeof useEntryByDate>;
 }
 
-function createMutationMock() {
+function createMutationMock(mutateFn?: ReturnType<typeof vi.fn>) {
+  const fn = mutateFn || vi.fn();
   return {
-    mutate: vi.fn(),
+    mutate: fn,
     isPending: false,
     isError: false,
     isSuccess: false,
@@ -119,7 +120,8 @@ describe("EveningEntryForm", () => {
   });
 
   it("calls the upsert mutation with the expected payload", async () => {
-    const mutation = createMutationMock();
+    const mutateFn = vi.fn();
+    const mutation = createMutationMock(mutateFn);
     mockedUseUpsertDailyEntry.mockReturnValue(mutation);
 
     render(<EveningEntryForm date="2026-04-06" />);
@@ -130,10 +132,10 @@ describe("EveningEntryForm", () => {
     fireEvent.click(screen.getByRole("button", { name: /done with evening reflection/i }));
 
     await waitFor(() => {
-      expect(mutation.mutate).toHaveBeenCalledTimes(1);
+      expect(mutateFn).toHaveBeenCalledTimes(1);
     });
 
-    const [payload] = mutation.mutate.mock.calls[0];
+    const [payload] = mutateFn.mock.calls[0];
     expect(payload).toEqual({
       date: "2026-04-06",
       goalCompleted: false,
