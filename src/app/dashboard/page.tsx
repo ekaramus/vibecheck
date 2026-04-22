@@ -6,6 +6,7 @@ import { DashboardHeader } from "@/features/entries/components/DashboardHeader";
 import { DashboardIntroCard } from "@/features/entries/components/DashboardIntroCard";
 import { TodayStatusCard } from "@/features/entries/components/TodayStatusCard";
 import { getDailyFlowState } from "@/features/entries/lib/getDailyFlowState";
+import { TodayEntryWidget } from "@/features/entries/components/TodayEntryWidget";
 
 function getTodayDateString() {
   return new Date().toISOString().slice(0, 10);
@@ -63,6 +64,7 @@ export default async function DashboardPage() {
 
           <aside className="flex min-w-0 flex-col gap-6">
             <TodayStatusCard state={flowState} />
+            <TodayEntryWidget />
             <DashboardIntroCard />
           </aside>
         </div>
