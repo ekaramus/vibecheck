@@ -1,7 +1,6 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/shared/lib/supabase/server";
-import { MorningEntryForm } from "@/features/entries/components/MorningEntryForm";
-import { EveningEntryForm } from "@/features/entries/components/EveningEntryForm";
+import { DailyFlow } from "@/features/entries/components/DailyFlow";
 
 function getTodayDateString() {
   return new Date().toISOString().slice(0, 10);
@@ -26,43 +25,16 @@ export default async function DashboardPage() {
         <header className="space-y-2">
           <p className="text-sm font-medium text-neutral-500">Dashboard</p>
           <h1 className="text-3xl font-semibold tracking-tight text-neutral-900">
-            Good morning
+            Daily flow
           </h1>
           <p className="max-w-2xl text-sm text-neutral-600">
-            Start your day with a small check-in. Set a goal if you want to, and
-            capture your current energy level.
+            The dashboard now guides today’s check-in flow based on the state of
+            your entry.
           </p>
           <p className="text-xs text-neutral-500">Signed in as: {user.email}</p>
         </header>
 
-        <section className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm">
-          <div className="mb-6 space-y-1">
-            <h2 className="text-xl font-semibold text-neutral-900">
-              Morning check-in
-            </h2>
-            <p className="text-sm text-neutral-600">
-              Keep it simple. A written goal is optional, but your morning energy
-              is required.
-            </p>
-          </div>
-
-          <MorningEntryForm date={today} />
-        </section>
-
-         <section className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm">
-          <div className="mb-6 space-y-1">
-            <h2 className="text-xl font-semibold text-neutral-900">
-              Evening reflection
-            </h2>
-            <p className="text-sm text-neutral-600">
-              Reflect on whether you achieved your goal and how the day felt in
-              terms of engagement and productivity.
-            </p>
-          </div>
-
-          <EveningEntryForm date={today} />
-        </section>
-        
+        <DailyFlow date={today} />
       </div>
     </main>
   );
