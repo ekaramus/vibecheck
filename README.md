@@ -89,7 +89,7 @@ npm run dev
 - [x] Issue 7: React Query
 - [x] Issue 8: Morning form
 - [x] Issue 9: Evening form
-- [ ] Issue 10: Daily flow
+- [x] Issue 10: Daily flow
 - [ ] Issue 11: Dashboard
 - [ ] Issue 12: UX states
 - [ ] Issue 13: Error handling
@@ -154,7 +154,11 @@ Completed so far:
 - morning check-in form for today’s entry
 - evening reflection form for today’s entry
 - focused component tests for morning and evening forms
-- basic UI styling for dashboard, morning form, evening form, and authentication pages
+- guided daily flow on the dashboard
+- daily flow state helper and tests
+- completed-day summary state
+- component tests for daily flow and completed summary
+- basic UI styling for dashboard, morning form, evening form, completed state, and authentication pages
 
 Initial setup decisions:
 - using `src/` directory
@@ -214,8 +218,9 @@ Evening form status:
 UI status:
 - basic Tailwind-based styling has been added
 - dashboard and auth pages now use a cleaner card-based layout
-- both the morning and evening forms use the same visual language and interaction patterns
-- this is an initial styling pass, with further polish planned later
+- the morning form, evening form, and completed summary use a shared visual language
+- the dashboard now behaves more like a guided product flow rather than a static page with separate sections
+- this is still an initial styling pass, with further polish planned later
 
 ## Development Notes
 
@@ -293,7 +298,7 @@ Current testing scope:
 - partial and complete reflection data
 - edge cases in status transitions
 
-### Update 4 — Supabase setup and connection check
+### Update 5 — Supabase setup and connection check
 
 Started backend setup with Supabase and verified the project connection locally.
 
@@ -510,5 +515,40 @@ Key decisions:
 - saving uses the same upsert-based daily-entry model as the morning flow
 - the app now supports both morning and evening check-ins for the same day
 
+### Update 14 — Daily flow
+
+Implemented the first guided version of the dashboard flow so the app now adapts to the current state of today’s entry instead of always showing disconnected forms.
+
+Completed in this step:
+- added explicit workflow-completion fields for morning and evening check-ins
+- updated the forms to support intentional completion
+- added a `getDailyFlowState` helper to determine the current dashboard state
+- added tests for the daily flow logic
+- added a `DailyFlow` component to render the correct primary state for today
+- added a completed-day summary state
+- added focused component tests for the daily flow and completed summary
+
+Flow logic:
+- morning remains the primary state until the morning check-in is considered complete
+- morning can count as complete when morning energy is set and the user explicitly finishes the check-in, or when morning energy is set and a goal is written
+- evening becomes the primary state after morning is complete
+- evening can count as complete when the goal outcome is set and the user explicitly finishes the reflection, or when goal outcome, evening engagement, and evening productivity are all set
+- once evening is complete, the dashboard shows a completed summary state
+
+Key decisions:
+- the app should guide the user through a daily flow rather than always showing all forms equally
+- completion is intentionally flexible and reflects real user behavior rather than a rigid wizard-like sequence
+- morning and evening forms can still support imperfect usage while the dashboard presents one clear primary next step
+- the completed state is now a first-class part of the product flow
+
+Testing scope:
+- daily flow state helper behavior
+- dashboard flow state rendering
+- completed summary rendering
+- explicit completion logic for morning and evening flows
+
+Result:
+- the dashboard now behaves more like a real product experience and less like a collection of independent forms
+
 Next up:
-- Issue 10 — Daily flow
+- Issue 11 — Dashboard
