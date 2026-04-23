@@ -90,7 +90,7 @@ npm run dev
 - [x] Issue 8: Morning form
 - [x] Issue 9: Evening form
 - [x] Issue 10: Daily flow
-- [ ] Issue 11: Dashboard
+- [x] Issue 11: Dashboard
 - [ ] Issue 12: UX states
 - [ ] Issue 13: Error handling
 - [ ] Issue 14: Cleanup
@@ -158,7 +158,11 @@ Completed so far:
 - daily flow state helper and tests
 - completed-day summary state
 - component tests for daily flow and completed summary
-- basic UI styling for dashboard, morning form, evening form, completed state, and authentication pages
+- product-style dashboard layout
+- reusable dashboard support components
+- `useTodayEntry` hook and tests
+- today entry widget and tests
+- basic UI styling for dashboard, forms, completed state, widget, and authentication pages
 
 Initial setup decisions:
 - using `src/` directory
@@ -215,11 +219,19 @@ Evening form status:
 - saving uses upsert to support both create and update
 - the second half of the daily check-in flow is now available
 
+Dashboard status:
+- the dashboard now has a dedicated header, primary today section, and supporting side cards
+- `DailyFlow` remains the primary action area for the signed-in user
+- a compact today-status card summarizes the current flow state
+- a reusable `useTodayEntry` hook is available for client-side dashboard widgets
+- a today-entry widget provides a lightweight snapshot of the current stored entry
+- dashboard support components and widgets are covered by focused tests
+
 UI status:
 - basic Tailwind-based styling has been added
 - dashboard and auth pages now use a cleaner card-based layout
-- the morning form, evening form, and completed summary use a shared visual language
-- the dashboard now behaves more like a guided product flow rather than a static page with separate sections
+- the morning form, evening form, completed summary, and dashboard widgets use a shared visual language
+- the dashboard now feels more like a product home screen instead of a simple container for forms
 - this is still an initial styling pass, with further polish planned later
 
 ## Development Notes
@@ -550,5 +562,39 @@ Testing scope:
 Result:
 - the dashboard now behaves more like a real product experience and less like a collection of independent forms
 
+### Update 15 — Dashboard
+
+Built the first product-style dashboard around the guided daily flow.
+
+Completed in this step:
+- added a dedicated dashboard header
+- added supporting dashboard cards for today status and product framing
+- updated the dashboard layout so the daily flow is the main content area
+- added a reusable `useTodayEntry` hook for client-side “today” widgets
+- added a today-entry widget to show a lightweight snapshot of the current stored entry
+- added focused tests for dashboard components and the today-entry widget
+
+Added dashboard pieces:
+- `DashboardHeader`
+- `TodayStatusCard`
+- `DashboardIntroCard`
+- `TodayEntryWidget`
+- `useTodayEntry`
+
+Key decisions:
+- the dashboard should focus primarily on today rather than trying to preview all future features at once
+- the guided daily flow remains the main action area
+- supporting cards provide context without distracting from the current day
+- client-side dashboard widgets can use `useTodayEntry` instead of duplicating date logic
+
+Verification:
+- dashboard flow states still render correctly inside the new layout
+- status card and summary state are covered by tests
+- the today-entry widget is covered by focused component tests
+- the `useTodayEntry` hook is covered by hook tests
+
+Result:
+- the dashboard now feels more like a real signed-in home screen and less like a page that simply hosts separate forms
+
 Next up:
-- Issue 11 — Dashboard
+- Issue 12 — UX states
