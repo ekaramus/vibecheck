@@ -117,6 +117,7 @@ npm run dev
 - [ ] Issue 35: Mobile
 - [ ] Issue 36: Review
 - [ ] Issue 37: Deploy
+- [x] Issue 37.5: Repository protection and licensing
 - [ ] Issue 38: Bug fixes
 - [ ] Issue 39: Error boundary
 - [ ] Issue 40: Edge cases
@@ -598,3 +599,13 @@ Result:
 
 Next up:
 - Issue 12 — UX states
+
+## License
+
+This project is proprietary and protected under a custom license.
+
+The code, product concept, architecture, and related materials may not be copied,
+reused, redistributed, modified, forked, or commercially used without prior
+written permission from the author.
+
+Suggestions and feedback are welcome through issues and discussions.
